@@ -1,0 +1,104 @@
+{
+  "datasets": [
+    "breast_cancer",
+    "dry_bean",
+    "pen_digits"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040
+  ],
+  "budgets": [
+    1,
+    10,
+    25,
+    40
+  ],
+  "methods": [
+    "drep"
+  ],
+  "drep_path": true,
+  "candidates": 100,
+  "repeats": 5,
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.4.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "E:\\python\\Anaconda\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-74a408729250596b0973e69fdd954eea.dll",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "E:\\python\\Anaconda\\Library\\bin\\mkl_rt.2.dll",
+      "version": "2025.0-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "E:\\python\\Anaconda\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 8,
+      "prefix": "libiomp",
+      "filepath": "E:\\python\\Anaconda\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    }
+  ],
+  "cpp": {
+    "comp_native": {
+      "compiler": "MSVC 14.51.36231",
+      "flags": [
+        "/O2",
+        "/std:c++17",
+        "/LD",
+        "/MT"
+      ],
+      "source_sha256": "8ea7bac03c4501104799168357ea1c6db9302409388ec1ab6c1d729a0ea481f7",
+      "library_sha256": "7aeab97a223e8152c159e886f37604482bea54c18ba9482b84471efb429d564d"
+    },
+    "selector_native": {
+      "compiler": "MSVC 14.51.36231",
+      "flags": [
+        "/O2",
+        "/std:c++17",
+        "/LD",
+        "/MT",
+        "/openmp"
+      ],
+      "source_sha256": "505f3c8a635c9bc552558f8fb37a7e3885d80cd088e0f443e251882e9d3da5bd",
+      "library_sha256": "1391c8e214ac7fdffe7bc401a71efd2db0dbf9a645f00ddcc8637ffb1a627b99"
+    }
+  },
+  "scope": "loaded validation predictions to selection result",
+  "ratio": "median over seeds of the paired within-seed median timing ratios"
+}

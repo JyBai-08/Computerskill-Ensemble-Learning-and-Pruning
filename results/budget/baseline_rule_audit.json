@@ -1,0 +1,16 @@
+{
+  "drep": {
+    "binary_cases": 15,
+    "author_matlab_cases": 15,
+    "matches_only_tie_changed_first_11": 0,
+    "tie_free_test_balanced_change_pp": -0.4695767195767197,
+    "version": "24.1.0.2653294 (R2024a) Update 5",
+    "repeated_first_11": 15,
+    "unique_first_11_median": 5.0,
+    "matlab_over_numpy_mirror": 1.012433712610813,
+    "source_sha256": "4161a93ef9d2836c303c00d0ceb70cbcb6e02cf28ddc4df9d4c958ff8dfade97"
+  },
+  "comp": {
+    "independent_reference_matches": 45
+  }
+}

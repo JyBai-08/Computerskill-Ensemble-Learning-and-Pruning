@@ -1,0 +1,11 @@
+{
+  "name": "Pen-Based Recognition of Handwritten Digits",
+  "url": "https://archive.ics.uci.edu/static/public/81/pen+based+recognition+of+handwritten+digits.zip",
+  "doi": "10.24432/C5MG6K",
+  "license": "CC BY 4.0",
+  "attribution": "E. Alpaydin and F. Alimoglu (1996), UCI Machine Learning Repository",
+  "source_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+  "processed_sha256": "ea65b7f26c9f7be7c32332cd639e00a0db4aabb63599c63e964349367f96f874",
+  "official_train_size": 7494,
+  "official_test_size": 3498
+}

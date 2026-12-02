@@ -1,0 +1,213 @@
+{
+  "scope": "Final report and presentation experiments. Wall-clock values in the published records were retained.",
+  "date": "2026-12-02",
+  "baseline_worktree_sha256": "0d882ddcb2a90257341718ccecc5d1581eeab33ec3b6947cc524f5fd251f47a0",
+  "environment": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "threadpoolctl": "3.5.0",
+      "matplotlib": "3.10.6",
+      "psutil": "7.0.0",
+      "pytest": "8.4.2",
+      "PyMuPDF": "1.27.2.3",
+      "Pillow": "12.0.0"
+    },
+    "hardware": "Intel Core i5-11300H, 4 cores / 8 logical, approximately 16 GiB",
+    "native": {
+      "comp_native": "MSVC 14.51.36231",
+      "selector_native": "MSVC 14.51.36231"
+    }
+  },
+  "protocol": {
+    "datasets": [
+      "breast_cancer",
+      "dry_bean",
+      "pen_digits"
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+    ],
+    "budgets": [
+      1,
+      10,
+      25,
+      40
+    ],
+    "candidates": 100,
+    "random_paths_per_seed": 20,
+    "timing_repeats": 5,
+    "drep_rho": 0.25,
+    "stopping_patience": 5,
+    "openmp_drep_threads": [
+      1,
+      2,
+      4
+    ]
+  },
+  "training": {
+    "pools": 45,
+    "models_per_run": 4500,
+    "checks": "For each pool, seven arrays compared with matching dtype, shape and values across fresh pre/post training and the stored predictions.",
+    "ordered_array_digest_sha256": "4cf3cb7989a2ed034beb1c6f477bd149bd937222361743de3c1bd5a5a36bc5ca"
+  },
+  "studies": [
+    {
+      "study": "quality",
+      "cases": 45,
+      "rows": 4725,
+      "sha256": "c5e09d49bdc1fade8ed69b1254e9515be08d3a18f07232d7150ac13931ec238c"
+    },
+    {
+      "study": "stopping",
+      "cases": 45,
+      "rows": 180,
+      "sha256": "05c8d502ff2510a3fe41792bec387ede89959b69514b1a52dc9c566a571b9a91"
+    }
+  ],
+  "selection": {
+    "paths": 1260,
+    "variants_per_pool": 28,
+    "digests_cover": "Ordered per-round trace, including MI scores, every budget subset and metadata. Timing fields excluded.",
+    "before_and_after_exact": true,
+    "absolute_mi_tolerance_nats": 1e-12,
+    "max_cross_backend_mi_error_nats": 3.1086244689504383e-15,
+    "trace_digest_sha256": "f414dcf81ac988c526f3d3bed17f11551ad626cab369029e440adfc76e3fa46f"
+  },
+  "tests": {
+    "before": 178,
+    "after": 181,
+    "unpacked_report_suite": 150,
+    "additional_cases": "Three regressions check that invalid booleans/floats cannot be hidden by an equal integer budget during deduplication."
+  },
+  "timing_note": "Core timings are machine dependent. The recorded experiment manifests retain the historical compiler flags and kernel hashes; the current selector also contains the full-path DREP/OpenMP implementation.",
+  "base_commit_for_dirty_worktree": "25d2e2b037a99639fe9bea0bdbe9ab30ed119cc4",
+  "baseline_worktree_source_digest_scope": "SHA-256 of the sorted JSON mapping of pre-edit source hashes. Individual files and all frozen input hashes are recorded in the local rollback manifest.",
+  "stage_checks": {
+    "after_shared_input_refactor": {
+      "quality_rows": 315,
+      "adaptive_decisions": 12,
+      "datasets": 3,
+      "seed": 2026
+    },
+    "cold_uci_preprocessing": {
+      "dry_bean": "488faff8d235e3c2672a292b30265469872c1772f6d305d20f81ee2d072afb30",
+      "pen_digits": "ea65b7f26c9f7be7c32332cd639e00a0db4aabb63599c63e964349367f96f874"
+    },
+    "corrupt_cache_and_overlapping_splits_rejected": true,
+    "mnist_example_from_original_images": {
+      "test_index_zero_based": 64,
+      "label": 7,
+      "train_samples": 2500,
+      "seed": 2026,
+      "predictions": {
+        "Tree": 9,
+        "Logit": 7,
+        "Knn": 7,
+        "Bayes": 7,
+        "Svm": 7
+      }
+    }
+  },
+  "timing_replay": {
+    "selector_pipeline": {
+      "fresh_raw_timings": 9000,
+      "verified_settings": 1800,
+      "max_mi_error_nats": 3.1086244689504383e-15
+    },
+    "comp_macro_speed": {
+      "fresh_raw_timings": 10800,
+      "verified_settings": 2160,
+      "max_mi_error_nats": 0.0
+    },
+    "drep_native_path": {
+      "fresh_raw_timings": 4500,
+      "verified_settings": 900,
+      "max_mi_error_nats": 0.0
+    },
+    "python_selection_timing_optimized": {
+      "fresh_raw_timings": 1800
+    },
+    "drep_optimized_pair": {
+      "fresh_raw_timings": 450
+    },
+    "final_v10_budget": {
+      "fresh_raw_timings": 2700
+    },
+    "final_v10_stopping": {
+      "fresh_raw_timings": 5400
+    }
+  },
+  "author_code_replay": {
+    "mrmr": {
+      "pools": 45,
+      "fresh_raw_timings": 675,
+      "author_and_project_paths_match_their_archived_paths": true,
+      "author_equals_project_order": {
+        "breast_cancer": 0,
+        "dry_bean": 15,
+        "pen_digits": 15
+      }
+    },
+    "drep": {
+      "pools": 15,
+      "fresh_raw_timings": 300,
+      "author_and_project_paths_match_their_archived_paths": true,
+      "author_equals_project_order": {
+        "breast_cancer": 0
+      }
+    }
+  },
+  "timing_comparison": "Matched case, budget, backend, method, repeat and ordering checked exactly; fresh durations required finite and positive. The old kernel versions and wall times remain in the report. Some replay runs overlapped with other verification jobs; no timing change is attributed to refactoring.",
+  "timing_examples": {
+    "published": {
+      "dry_bean_forward_k40_direct_over_numpy": 18.294294190759068,
+      "dry_bean_forward_k40_numpy_over_cpp": 2.475475385770859,
+      "breast_cancer_k40_comp_cpp_over_macro_cpp_bitset": 0.8899082568807338
+    },
+    "replay": {
+      "dry_bean_forward_k40_direct_over_numpy": 18.276342959127557,
+      "dry_bean_forward_k40_numpy_over_cpp": 2.382803343632859,
+      "breast_cancer_k40_comp_cpp_over_macro_cpp_bitset": 1.032821320729946
+    }
+  },
+  "pdf_checks": {
+    "input": "published experiment records",
+    "pages_compared": {
+      "report": 7,
+      "slides": 15
+    },
+    "matching_render": "Every page has identical extracted text and RGB raster at 1.65 times 72 dpi against the submitted working-tree PDFs.",
+    "tex_sources_and_tables_match": true,
+    "plot_style": "The original all-in-one generator leaked budget figure font settings into the engineering plots. Scoped Matplotlib styles reproduce the archived PDFs."
+  },
+  "limits": [
+    "Windows x64 was exercised. Linux and other package versions were not tested.",
+    "Source archives for the external author implementations are acquired separately as described in the README.",
+    "The mRMR author/project order-equivalence result applies to the 30 multiclass pools.",
+    "The superseded build_final_v5.py references Path without importing it. It is outside the final experiment dependency chain and was left untouched."
+  ],
+  "reviewed_source_digest_sha256": "be1e104cba5a23e3202b1c2f184e36f93039aab4a1122d929c443c9e7419984f",
+  "preservation": {
+    "unchanged_existing_data_output_and_writeup_files_checked": 314,
+    "local_rollback_contains_pre_edit_files": 439
+  }
+}

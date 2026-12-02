@@ -1,0 +1,6 @@
+{
+  "compiler": "g++.EXE (Rev8, Built by MSYS2 project) 15.2.0",
+  "optimization": "-O2",
+  "author_archive_sha256": "2baeda240dbfee8e9d723d21728856ce495159aee206fe2d25dd945c85339a39",
+  "author_scope": "original MID selection, after CSV input and before CLI cleanup"
+}

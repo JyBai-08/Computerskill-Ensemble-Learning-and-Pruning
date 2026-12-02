@@ -1,0 +1,2 @@
+method,dataset,k,author_matlab,numpy_author_rule,project_cpp,project_numpy,author_over_numpy_author_rule,author_over_project_cpp,author_over_project_numpy
+drep,breast_cancer,50,9.7958,4.3439,8.4976,13.8819,2.255070328506642,1.3122488416522105,0.7056526844308055

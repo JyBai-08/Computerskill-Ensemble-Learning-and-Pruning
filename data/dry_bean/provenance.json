@@ -1,0 +1,21 @@
+{
+  "name": "Dry Bean",
+  "url": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+  "doi": "10.24432/C50S4B",
+  "license": "CC BY 4.0",
+  "attribution": "Koklu and Ozkan (2020), UCI Machine Learning Repository",
+  "source_archive_sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+  "processed_sha256": "488faff8d235e3c2672a292b30265469872c1772f6d305d20f81ee2d072afb30",
+  "arff_member": "DryBeanDataset/Dry_Bean_Dataset.arff",
+  "n_samples": 13611,
+  "n_features": 16,
+  "classes": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ]
+}
