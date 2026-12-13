@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
@@ -17,6 +16,7 @@ from experiments.cases import (
     POOL,
     SEEDS,
     TIMED_METHODS,
+    prediction_source,
     read_predictions,
     write_case,
 )
@@ -66,11 +66,9 @@ def evaluate(dataset, seed, *, speed, predictions_dir=None):
             timings.extend(raw)
     return {
         'dataset': dataset,
+        'pool': POOL,
         'seed': seed,
-        'prediction_file': (
-            path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
-        ).as_posix(),
-        'prediction_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+        **prediction_source(path),
         'adaptive': adaptive,
         'timings': timings,
     }

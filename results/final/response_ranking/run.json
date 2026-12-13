@@ -1,0 +1,45 @@
+{
+  "source": "https://huggingface.co/datasets/llm-blender/mix-instruct/blob/main/test_data_prepared.jsonl",
+  "sha256": "eda4a320757876a37dfcecb21ec9a53a55bd4e3ad620216c3c777f5b542dfc78",
+  "seed": 20261202,
+  "counts": {
+    "raw": 5000,
+    "previous_pilot": 1171,
+    "without_judgments": 229,
+    "duplicate_scored_prompt": 67,
+    "development": 1219,
+    "held_out": 2314
+  },
+  "top_order": [
+    "oasst-sft-4-pythia-12b-epoch-3.5",
+    "vicuna-13b-1.1",
+    "alpaca-native",
+    "llama-7b-hf-baize-lora-bf16",
+    "moss-moon-003-sft",
+    "chatglm-6b",
+    "koala-7B-HF",
+    "dolly-v2-12b",
+    "mpt-7b-instruct",
+    "stablelm-tuned-alpha-7b",
+    "flan-t5-xxl"
+  ],
+  "coverage_order": [
+    "oasst-sft-4-pythia-12b-epoch-3.5",
+    "vicuna-13b-1.1",
+    "alpaca-native",
+    "moss-moon-003-sft",
+    "llama-7b-hf-baize-lora-bf16",
+    "chatglm-6b",
+    "koala-7B-HF",
+    "mpt-7b-instruct",
+    "dolly-v2-12b",
+    "stablelm-tuned-alpha-7b",
+    "flan-t5-xxl"
+  ],
+  "test_partitions": [
+    2,
+    3
+  ],
+  "timed_scope": "offline replay of existing drafts",
+  "seconds": 34.443187699998816
+}

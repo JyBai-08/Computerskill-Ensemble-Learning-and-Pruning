@@ -10,7 +10,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from experiments.prepare_pools import DATASETS, ROOT
-from experiments.cases import BUDGETS, METHOD_NAMES, QUALITY_METHODS, REPEATS, SEEDS, read_validation_case
+from experiments.cases import BUDGETS, BUDGET_RESULTS, METHOD_NAMES, POOL, QUALITY_METHODS, REPEATS, SEEDS, read_validation_case
 from pool_ensemble.selection import select
 from pool_ensemble.macro_comp import select_macro_comp
 
@@ -18,11 +18,12 @@ from pool_ensemble.macro_comp import select_macro_comp
 NUMPY_METHODS = {'mrmr': 'mrmr_numpy_lookup', 'forward': 'forward_lookup'}
 
 
-def time_case(dataset, seed):
-    records, predictions, labels = read_validation_case(dataset, seed)
+def time_case(dataset, seed, *, pool=POOL, quality=BUDGET_RESULTS):
+    records, predictions, labels = read_validation_case(dataset, seed, pool=pool, records=quality)
+    present = {row['method'] for row in records}
 
     target_sizes = {
-        method: len(predictions) if method == 'full' else max(BUDGETS) for method in QUALITY_METHODS
+        method: len(predictions) if method == 'full' else max(BUDGETS) for method in QUALITY_METHODS if method in present
     }
     expected = {
         row['method']: row['members']
@@ -80,8 +81,9 @@ def time_case(dataset, seed):
 
 def write_timing_table(python_timings, table_path):
     keys = ['dataset', 'seed', 'method', 'repeat']
+    methods = [method for method in QUALITY_METHODS if method in set(python_timings.method)]
     expected = pd.MultiIndex.from_product(
-        [DATASETS, SEEDS, QUALITY_METHODS, range(REPEATS)], names=keys
+        [DATASETS, SEEDS, methods, range(REPEATS)], names=keys
     )
     observed = pd.MultiIndex.from_frame(python_timings[keys])
     budgets = np.where(python_timings.method == 'full', 100, max(BUDGETS))
@@ -99,7 +101,7 @@ def write_timing_table(python_timings, table_path):
         r'\begin{tabular*}{.82\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule',
         r'方法 & Breast Cancer & Dry Bean & Pen Digits \\ \midrule',
     ]
-    for method in QUALITY_METHODS:
+    for method in methods:
         label = r'Full（$K=100$）' if method == 'full' else METHOD_NAMES[method]
         values = [f'{medians_ms[dataset, method]:.3f}' for dataset in DATASETS]
         table.append(' & '.join([label, *values]) + r' \\')
@@ -113,11 +115,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'build' / 'replay' / 'timing' / 'python')
     parser.add_argument('--table', type=Path, help='TeX table location (defaults to the output directory)')
+    parser.add_argument('--quality', type=Path, default=BUDGET_RESULTS, help='Budget experiment directory')
+    parser.add_argument('--pool', choices=('heterogeneous', 'bagging'), default=POOL)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(limits=1):
         records = [
-            row for dataset in DATASETS for seed in SEEDS for row in time_case(dataset, seed)
+            row for dataset in DATASETS for seed in SEEDS
+            for row in time_case(dataset, seed, pool=args.pool, quality=args.quality)
         ]
     timings = pd.DataFrame(
         records, columns=['dataset', 'seed', 'method', 'k', 'repeat', 'nanoseconds']
@@ -131,7 +136,7 @@ def main():
     medians_ms = write_timing_table(python_timings, args.table or args.output / 'python_timing.tex')
     print(
         medians_ms.unstack()
-        .reindex(columns=QUALITY_METHODS)
+        .reindex(columns=[method for method in QUALITY_METHODS if method in set(python_timings.method)])
         .to_string(float_format='{:.3f}'.format)
     )
 

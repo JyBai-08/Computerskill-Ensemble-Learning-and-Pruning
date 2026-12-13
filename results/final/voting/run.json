@@ -1,0 +1,100 @@
+{
+  "cases": 150,
+  "prediction_jobs": 4,
+  "threads_per_job": 1,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040
+  ],
+  "new_datasets": [
+    {
+      "dataset": "spambase",
+      "source": "https://archive.ics.uci.edu/static/public/94/spambase.zip",
+      "archive_sha256": "813ac1df8effac70463c09c9c4b11e8803eefcab54771af66150852bcdcd1636",
+      "raw_rows": 4601,
+      "missing_rows": 0,
+      "conflicting_rows": 6,
+      "rows": 4204,
+      "features": 57,
+      "class_counts": {
+        "0": 2528,
+        "1": 1676
+      }
+    },
+    {
+      "dataset": "wine_quality_red",
+      "source": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+      "archive_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "raw_rows": 1599,
+      "missing_rows": 0,
+      "conflicting_rows": 0,
+      "rows": 1359,
+      "features": 11,
+      "class_counts": {
+        "3": 10,
+        "4": 53,
+        "5": 577,
+        "6": 535,
+        "7": 167,
+        "8": 17
+      }
+    }
+  ],
+  "datasets": [
+    "breast_cancer",
+    "dry_bean",
+    "pen_digits",
+    "spambase",
+    "wine_quality_red"
+  ],
+  "pools": [
+    "bagging",
+    "heterogeneous"
+  ],
+  "numpy": "2.4.2",
+  "sklearn": "1.7.2",
+  "seconds": 230.90038130000175,
+  "methods": [
+    "drep",
+    "comp",
+    "macro",
+    "full",
+    "random",
+    "top_k",
+    "forward",
+    "mrmr",
+    "brier"
+  ],
+  "voting": [
+    "hard",
+    "soft"
+  ],
+  "fixed_budgets": [
+    1,
+    10,
+    25,
+    40
+  ],
+  "full_budget": 100,
+  "random_repeats": 20,
+  "score_rows": 32700,
+  "grid_verified": true,
+  "voting_definition": {
+    "hard": "Uniform class-label votes",
+    "soft": "Uniform mean of predict_proba"
+  },
+  "selection": "All voting rules share the hard-vote selected members and validation-selected budget."
+}

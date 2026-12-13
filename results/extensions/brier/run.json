@@ -1,0 +1,244 @@
+{
+  "cases": [
+    {
+      "dataset": "breast_cancer",
+      "seed": 2026,
+      "sha256": "d49cb18f699cbf691edd540aff5b7e6f122ef6fedc9d7387be7948dcea1ba22f"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2027,
+      "sha256": "cef4c0569877a3f9210995d814a97760df4f0c96ddb14a5916e3a159370ea2e9"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2028,
+      "sha256": "62e96e15defa9666f31817fd8fb0365c6722cf18317d0c7c21a5c25b78d7cf21"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2029,
+      "sha256": "74ba087900552967923a9f4a9e5550bcd03252a1ec64f98027b68315ffd5bc42"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2030,
+      "sha256": "bd4636dc849199a131ebd46f157d3eaa73b8ba811660c938cc2a566d0f39c25f"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2031,
+      "sha256": "fabe19470e88461e6c1b15ca9102b7f2e5ed07fe004b37664b7398c9d1bc2acb"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2032,
+      "sha256": "7396a562e9661935e6a1b303781daa912aafc460c1326426d34952297e3b9780"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2033,
+      "sha256": "3c6f786e2e9012b9047467e7a683f8cc1d1572efc5ff558ba93ea977edf107a8"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2034,
+      "sha256": "2640b2b30659eda92cbf7841c2003fb42fce411f9378316b6aaef914ea5128bc"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2035,
+      "sha256": "abb47ac36bf2a8cbd5b76643b7e93ff4143fa4537bbfb70e91a241d8f69a2ddd"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2036,
+      "sha256": "b2e49cd3ffdce1ca0cb33dd16717f13a4d5151085aa20f720f20b2edae198142"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2037,
+      "sha256": "7533f65052afc2f8d29d2b3b94034085b36d5c22131c7ae75779b08c8db7421d"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2038,
+      "sha256": "b1eaa083f66697ddcdc1863ca3d730ba750d1ff6943372e9f7eb47bff8440f96"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2039,
+      "sha256": "f46449fc756cf7e2702a30732e875c42ee0db97328475df551838b1ca25d78fc"
+    },
+    {
+      "dataset": "breast_cancer",
+      "seed": 2040,
+      "sha256": "645796194409d1ba1ec55f69c46af3ab93f492b72564657a64bd16243fec802e"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2026,
+      "sha256": "996ca49f139ec3695fd1ed2241f9b60d2bcced245fdf2ade2cd231ed62fb9975"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2027,
+      "sha256": "63ae87f80664dfc14183a48d21bc1195dd91e372c754c4614e592e8e2040b8b9"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2028,
+      "sha256": "beb561f47a7910ed058285a619eda3367a4a0d177ef38910f976a23246644ddc"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2029,
+      "sha256": "726176015327c347f0e2ce0282cf0709e688f6803463fe0bd6c4ec5b7f8b8ba1"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2030,
+      "sha256": "bcc62c19f953d360fb1ebd49b1cd400cb909c7ef08108c4a5a98e69a93868ed1"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2031,
+      "sha256": "a4386408c99bf53683299b1c8e93bfa5ca46f285059af98c9baeeb8428a68481"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2032,
+      "sha256": "0d860059fc035e501d096dcb13ecc448e7b4855483665c015b2a50cc4cc99621"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2033,
+      "sha256": "0a59a3bda566fa4c59c80eb369e7f7824f98bc005067d4d4a9ddd430b36ba8d3"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2034,
+      "sha256": "6f16c416a8939abdd436f56fd5ffd9f4c65ddc81224a32418c460e3400b0374e"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2035,
+      "sha256": "5df20d494dc4201b349a4bdc412ba940b6c5cee5dab69bc1b0754dcaa3ab66ec"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2036,
+      "sha256": "7bf02fb825ad9feaefaed29149f929265ee0944ca977b17b0ffdd1e011a5536a"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2037,
+      "sha256": "55df13553159d5ab2359884ae0d3c2d1533df9c1ccae88cd4de16e793e72d7c0"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2038,
+      "sha256": "7a926469053c5b320ed9bb813fe89c22e7179b23604ed21fcda92adadd596ade"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2039,
+      "sha256": "856e45c153a2c6ba374b1db4b64ba8b86d0f821f7f389027e7e261167ff48f84"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2040,
+      "sha256": "6a1d29596e0c10213ff77ecbd391f359acc6901149ce509acc3d5fa569d6363b"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2026,
+      "sha256": "b98d69acbd04f9c137d629639f9d0a728bbab4fe0f9672a9f7fc3e0a9215b0b7"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2027,
+      "sha256": "3bc0a1c873e9c4908bf2b4dd769067d50ac1c2fd10f8f5af5a0d70122da8d917"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2028,
+      "sha256": "427e641e902ee5743242aa0e982e9f2eaa4605ba519578485f45fa1a1d0ef690"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2029,
+      "sha256": "7d6d33f7db2d20791f696c0d86c4b8c20fda66895a4e9c05394d8fe4f3a46404"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2030,
+      "sha256": "1673cd93462fd8eaada102652d44a02a5e44edd1cf8a3d8267411a1deb7f73fb"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2031,
+      "sha256": "d8a6012b1a8a7be11587a677552a68ec7cf70e7e9c6478abdfd399d99519aede"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2032,
+      "sha256": "48a6f119df118a5112411cd30ce03f156926e9427bf36f8748eb1e758a6200f7"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2033,
+      "sha256": "78edd18f4cf9d50f4240779f72bf62d476ffd735203a3b86d636ad5a13aad1bb"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2034,
+      "sha256": "4b0091c8c904391ff8e291b04d36ca50b60ce08940ed77399fa5bb8fe66f6081"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2035,
+      "sha256": "64c68112a6c86ce1afe4c935e873c6a76a56457c17ea50084ac982c79069c12b"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2036,
+      "sha256": "40a3b1520cb98bd71fe72d8fba33f9bc010f3cde5bb3fd20116f23fbb3aeaf84"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2037,
+      "sha256": "b7a800dc002c064b872e6893f5e240823316e39086c257e45628fa6bbc5b98ac"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2038,
+      "sha256": "016b686a24ba7060f6c47c5d75bce65740dc0653ccd80f7ce5860f0145eaea87"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2039,
+      "sha256": "46218177c5ba42d479dd2179ac9ac53a25ae8025ac8dc0daa88554b7d44236f8"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2040,
+      "sha256": "ca2a688cf1512ec269d6ec4e3aac32b7b357e20c8da2b40ad66236aeb33f0a0b"
+    }
+  ],
+  "budgets": [
+    1,
+    10,
+    25,
+    40
+  ],
+  "threads": 1,
+  "repeats": 5,
+  "python": "3.13.9",
+  "numpy": "2.4.2",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "timed_scope": "from loaded validation predictions to ordered subset",
+  "accuracy_check_atol": 1e-12,
+  "integer_selection_order_agrees": true
+}

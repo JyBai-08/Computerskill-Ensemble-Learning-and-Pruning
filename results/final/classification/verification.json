@@ -1,0 +1,23 @@
+{
+  "verified_brier_paths": 90,
+  "paired_splits": 45,
+  "archived_heterogeneous_replays": 45,
+  "methods": [
+    "full",
+    "random",
+    "top_k",
+    "forward",
+    "drep",
+    "comp",
+    "mrmr",
+    "macro",
+    "brier"
+  ],
+  "budgets": [
+    1,
+    10,
+    25,
+    40
+  ],
+  "selection_ties": "smallest model index"
+}

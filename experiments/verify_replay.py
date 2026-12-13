@@ -31,7 +31,12 @@ def compare_pools(reference, replay):
 def compare_case(reference, replay, fields):
     actual = json.loads(replay.read_text(encoding='utf-8'))
     for key in ('dataset', 'seed', *fields):
-        if actual[key] != reference[key]:
+        observed = actual[key]
+        if key == 'records' and 'test_brier' not in reference[key][0]:
+            # Earlier archives have eight selectors and no per-subset Brier metric.
+            observed = [{k: v for k, v in row.items() if k != 'test_brier'}
+                        for row in observed if row['method'] != 'brier']
+        if observed != reference[key]:
             raise ValueError(f'{replay}: {key} differs')
     # Two archives can hold identical arrays in a different order or compression format.
     compare_pools(verified_prediction_path(reference), verified_prediction_path(actual))

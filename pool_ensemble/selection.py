@@ -206,6 +206,7 @@ def select(
         "forward_cpp",
         "backward",
         "drep",
+        "brier",
     }
     if method not in voting_methods | INFORMATION_METHODS:
         raise ValueError(f"Unknown selection method: {method}")
@@ -243,6 +244,17 @@ def select(
         return select_information(p, y, ks, method)
     start = perf_counter()
     subsets, reached, trace = {}, {}, []
+    if method == "brier":
+        from .brier import brier_steps
+
+        members = []
+        for k, member in enumerate(brier_steps(p, y, max(ks)), 1):
+            members.append(member)
+            trace.append({'k': k, 'model_id': int(member)})
+            if k in ks:
+                subsets[k] = np.asarray(members, dtype=np.intp)
+                reached[k] = perf_counter() - start
+        return Selection(subsets, trace, reached)
     if method == "full":
         subsets[m] = np.arange(m)
         reached[m] = perf_counter() - start

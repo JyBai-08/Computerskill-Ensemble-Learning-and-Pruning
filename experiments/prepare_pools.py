@@ -82,6 +82,11 @@ def frozen_path(dataset, pool, seed, directory=None):
     return path
 
 
+def fit_pool_predictions(x, y, train, validation, test, pool, seed):
+    models, _ = train_pool(x, y, train, pool, 100, seed)
+    return models, predictions(models, x[validation]), predictions(models, x[test])
+
+
 def prepare(dataset, pools=('bagging', 'heterogeneous'), seeds=range(2026, 2031), *, output=None):
     if dataset == 'pen_digits':
         x, y, official_train_size = load_pen_digits()
@@ -108,9 +113,7 @@ def prepare(dataset, pools=('bagging', 'heterogeneous'), seeds=range(2026, 2031)
             else:
                 train, val, test = split_indices(y, seed)
             start = perf_counter()
-            models, _ = train_pool(x, y, train, pool, 100, seed)
-            val_predictions = predictions(models, x[val])
-            test_predictions = predictions(models, x[test])
+            _, val_predictions, test_predictions = fit_pool_predictions(x, y, train, val, test, pool, seed)
             folder.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(
                 path,

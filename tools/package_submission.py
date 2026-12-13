@@ -1,7 +1,6 @@
 """Build the GitHub source archive or the complete local course submission."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -60,6 +59,14 @@ RESULT_FILES = {
 TEX_INPUT = re.compile(r'\\(?:input|includegraphics)(?:\[[^\]]*\])?\{([^}]+)\}')
 
 
+def verified_pool_files(case):
+    predictions = verified_prediction_path(case)
+    receipt = predictions.with_name('build.json')
+    if json.loads(receipt.read_bytes())['prediction_sha256'] != case['prediction_sha256']:
+        raise ValueError(f'Training receipt does not match {predictions}')
+    return predictions, receipt
+
+
 def submission_files(kind):
     paths = {
         ROOT / name
@@ -68,7 +75,6 @@ def submission_files(kind):
             'README.md',
             'requirements.txt',
             'pyproject.toml',
-            'reproduce.py',
             'data/sources/breast_cancer.txt',
             'data/sources/scikit-learn-LICENSE.txt',
             'data/dry_bean/LICENSE_AND_SOURCE.md',
@@ -78,7 +84,10 @@ def submission_files(kind):
     for pattern in (
         'pool_ensemble/*.py',
         'experiments/*.py',
-        'tools/*.py',
+        'experiments/*.json',
+        'tools/__init__.py',
+        'tools/final_report_assets.py',
+        'tools/package_submission.py',
         'native/*.py',
         'native/*.cpp',
         'native/*.m',
@@ -106,17 +115,46 @@ def submission_files(kind):
                 raise ValueError(
                     f'Budget and stopping records reference different pools for {case_file}'
                 )
-            source = verified_prediction_path(budget)
-            receipt = source.with_name('build.json')
-            if json.loads(receipt.read_bytes())['prediction_sha256'] != budget['prediction_sha256']:
-                raise ValueError(f'Training receipt does not match {source}')
-            paths.update((budget_case, stopping_case, source, receipt))
+            paths.update((budget_case, stopping_case, *verified_pool_files(budget)))
+
+    final = ROOT / 'results' / 'final'
+    for name in ('accuracy.csv', 'run.json', 'verification.json', 'fixed_summary.csv', 'chosen_summary.csv',
+                 'fixed_bagging_minus_heterogeneous.csv', 'chosen_bagging_minus_heterogeneous.csv'):
+        paths.add(final / 'classification' / name)
+    for dataset in DATASETS:
+        for seed in SEEDS:
+            for pool in (POOL, 'bagging'):
+                case = final / 'classification' / 'cases' / f'{dataset}__{pool}__{seed}.json'
+                paths.update((case, *verified_pool_files(json.loads(case.read_bytes()))))
+    for pool in (POOL, 'bagging'):
+        paths.update(final / 'timing' / pool / name for name in ('all_methods.csv', 'drep_pair.csv'))
+    paths.update(final / 'voting' / name for name in ('README.md', 'run.json', 'scores.csv', 'fixed_summary.csv',
+                                                     'validation_selected_summary.csv', 'paired_minus_hard.csv',
+                                                     'paired_summary.csv'))
+    paths.update(final.glob('voting/new_datasets/cases/*.json'))
+    paths.update(final / 'llm_disagreement' / name for name in ('README.md', 'run.json', 'predictions.csv',
+                                                               'summary.csv', 'timing.csv', 'timing_summary.csv',
+                                                               'disagreement_and_batching.png'))
+    prior_llm = ROOT / 'results/supplement/llm_disagreement_final'
+    paths.update(prior_llm / name for name in ('README.md', 'run.json', 'summary.csv', 'predictions.csv',
+                                              'parser_audit.csv', 'rankers_vs_plurality.csv', 'disputed_accuracy.png'))
+    paths.update(prior_llm / 'local_arc_final' / name for name in ('run.json', 'summary.csv', 'decisions.csv',
+                                                                   'generation_trace.csv'))
+    paths.add(ROOT / 'results/supplement/llm_reasoning/README.md')
+    for dataset in ('math500_integer', 'aime'):
+        paths.add(ROOT / f'results/supplement/llm_reasoning/{dataset}/summary.csv')
+    paths.update(final / 'response_ranking' / name for name in ('run.json', 'summary.csv', 'prompt_scores.csv'))
+    paths.update(final / 'dialogue' / name for name in ('run.json', 'summary.csv', 'paired.csv', 'scores.csv'))
+    extension = ROOT / 'results' / 'extensions'
+    paths.update(extension / 'brier' / name for name in ('run.json', 'scores.csv', 'timings.csv', 'timings_summary.csv'))
+    paths.update(extension / 'tree_pools' / name for name in ('run.json', 'scores.csv', 'paired_summary.csv'))
+    paths.add(extension / 'fusion' / 'summary.csv')
 
     if kind == 'course':
         course = ROOT / 'course'
         paths.update(course / name for name in (
             'report.pdf', 'slides.pdf', 'slide_map.md', 'compile_pdfs.py',
-            'mnist_demo.py', 'mnist/mnist_demo.json',
+            'mnist/mnist_demo.json',
         ))
         pending = [course / name for name in ('report.tex', 'slides.tex')]
         allowed = (course, ROOT / 'results' / 'tables', ROOT / 'results' / 'figures')
@@ -139,29 +177,25 @@ def main():
     parser.add_argument('kind', choices=('github', 'course'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    name = 'github-source.zip' if args.kind == 'github' else 'final-学号待填.zip'
+    name = 'github-source.zip' if args.kind == 'github' else 'final-review.zip'
     target = (args.output or ROOT / 'release' / name).resolve()
     if target.suffix.lower() != '.zip':
         parser.error('--output must be a ZIP filename')
     files = submission_files(args.kind)
-    checksums = {
-        path.as_posix(): hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in files
-    }
+    top_level_pdfs = {Path('course/report.pdf'), Path('course/slides.pdf')}
+    entries = {path.name if path in top_level_pdfs else path.as_posix(): path for path in files}
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as directory:
         pending = Path(directory) / target.name
         with ZipFile(pending, 'w', compression=ZIP_DEFLATED) as archive:
-            for path in files:
-                archive.write(ROOT / path, f'{target.stem}/{path.as_posix()}')
-            archive.writestr(
-                f'{target.stem}/SHA256SUMS.json', json.dumps(checksums, indent=2) + '\n'
-            )
+            for name, path in entries.items():
+                archive.write(ROOT / path, f'{target.stem}/{name}')
         with ZipFile(pending) as archive:
-            for name, expected in checksums.items():
-                if hashlib.sha256(archive.read(f'{target.stem}/{name}')).hexdigest() != expected:
-                    raise ValueError(f'Archived checksum mismatch: {name}')
+            for name, path in entries.items():
+                if archive.read(f'{target.stem}/{name}') != (ROOT / path).read_bytes():
+                    raise ValueError(f'Archived file differs: {name}')
         pending.replace(target)
-    print(f'{target}: {len(files) + 1} files, {target.stat().st_size:,} bytes')
+    print(f'{target}: {len(files)} files, {target.stat().st_size:,} bytes')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,25 @@
+{
+  "dataset": "SAMSum",
+  "dataset_sha256": {
+    "validation": "f0a4cdcf1805340829a5a5d48677d8c07921f622766a47cef67916cd4f8acf9b",
+    "test": "0c1da58c77766d5eefaf89ee6c48133481df0730d706bcf826d01efd274d5e13"
+  },
+  "n_validation": 16,
+  "n_test": 48,
+  "draft_order": [
+    "direct",
+    "events",
+    "actions"
+  ],
+  "seed": 20261206,
+  "validation_rouge_l": {
+    "actions": 0.24780628562426926,
+    "direct": 0.26163042726633934,
+    "events": 0.26024287762925963
+  },
+  "limit": 40,
+  "model": "smollm2-360m-instruct-q8_0.gguf",
+  "threads": 3,
+  "python": "3.13.9",
+  "timed_scope": "warm local server, sequential request times plus solver or ranker"
+}

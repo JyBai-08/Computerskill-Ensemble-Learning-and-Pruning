@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "dataset": "dry_bean",
+      "seed": 2031,
+      "split_sha256": "a4386408c99bf53683299b1c8e93bfa5ca46f285059af98c9baeeb8428a68481"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2032,
+      "split_sha256": "0d860059fc035e501d096dcb13ecc448e7b4855483665c015b2a50cc4cc99621"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2033,
+      "split_sha256": "0a59a3bda566fa4c59c80eb369e7f7824f98bc005067d4d4a9ddd430b36ba8d3"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2034,
+      "split_sha256": "6f16c416a8939abdd436f56fd5ffd9f4c65ddc81224a32418c460e3400b0374e"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2035,
+      "split_sha256": "5df20d494dc4201b349a4bdc412ba940b6c5cee5dab69bc1b0754dcaa3ab66ec"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2036,
+      "split_sha256": "7bf02fb825ad9feaefaed29149f929265ee0944ca977b17b0ffdd1e011a5536a"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2037,
+      "split_sha256": "55df13553159d5ab2359884ae0d3c2d1533df9c1ccae88cd4de16e793e72d7c0"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2038,
+      "split_sha256": "7a926469053c5b320ed9bb813fe89c22e7179b23604ed21fcda92adadd596ade"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2039,
+      "split_sha256": "856e45c153a2c6ba374b1db4b64ba8b86d0f821f7f389027e7e261167ff48f84"
+    },
+    {
+      "dataset": "dry_bean",
+      "seed": 2040,
+      "split_sha256": "6a1d29596e0c10213ff77ecbd391f359acc6901149ce509acc3d5fa569d6363b"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2031,
+      "split_sha256": "d8a6012b1a8a7be11587a677552a68ec7cf70e7e9c6478abdfd399d99519aede"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2032,
+      "split_sha256": "48a6f119df118a5112411cd30ce03f156926e9427bf36f8748eb1e758a6200f7"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2033,
+      "split_sha256": "78edd18f4cf9d50f4240779f72bf62d476ffd735203a3b86d636ad5a13aad1bb"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2034,
+      "split_sha256": "4b0091c8c904391ff8e291b04d36ca50b60ce08940ed77399fa5bb8fe66f6081"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2035,
+      "split_sha256": "64c68112a6c86ce1afe4c935e873c6a76a56457c17ea50084ac982c79069c12b"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2036,
+      "split_sha256": "40a3b1520cb98bd71fe72d8fba33f9bc010f3cde5bb3fd20116f23fbb3aeaf84"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2037,
+      "split_sha256": "b7a800dc002c064b872e6893f5e240823316e39086c257e45628fa6bbc5b98ac"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2038,
+      "split_sha256": "016b686a24ba7060f6c47c5d75bce65740dc0653ccd80f7ce5860f0145eaea87"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2039,
+      "split_sha256": "46218177c5ba42d479dd2179ac9ac53a25ae8025ac8dc0daa88554b7d44236f8"
+    },
+    {
+      "dataset": "pen_digits",
+      "seed": 2040,
+      "split_sha256": "ca2a688cf1512ec269d6ec4e3aac32b7b357e20c8da2b40ad66236aeb33f0a0b"
+    }
+  ],
+  "pool_size": 100,
+  "depths": [
+    4,
+    6
+  ],
+  "threads": 1,
+  "scikit_learn": "1.7.2",
+  "numpy": "2.4.2",
+  "recipe": "Paired bootstrap samples and tree seeds. Replace odd CART slots with ExtraTree."
+}

@@ -29,6 +29,7 @@ METHOD_NAMES = {
     'comp': 'COMP',
     'mrmr': 'mRMR',
     'macro': 'Macro-COMP',
+    'brier': 'Greedy Brier',
 }
 QUALITY_METHODS = tuple(METHOD_NAMES)
 TIMED_METHODS = ('drep', 'comp', 'macro')
@@ -53,16 +54,23 @@ def verified_prediction_path(case):
     return path
 
 
-def read_validation_case(dataset, seed):
+def prediction_source(path):
+    return {
+        'prediction_file': (path.relative_to(ROOT) if path.is_relative_to(ROOT) else path).as_posix(),
+        'prediction_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+
+
+def read_validation_case(dataset, seed, *, pool=POOL, records=BUDGET_RESULTS):
     """Benchmarks must time exactly the inputs used to select the archived members."""
-    record = BUDGET_RESULTS / 'cases' / f'{dataset}__{POOL}__{seed}.json'
+    record = records / 'cases' / f'{dataset}__{pool}__{seed}.json'
     case = json.loads(record.read_text(encoding='utf-8'))
     with np.load(verified_prediction_path(case)) as data:
         return case['records'], data['val_predictions'], data['val_labels']
 
 
 def write_case(output, case):
-    name = f"{case['dataset']}__{POOL}__{case['seed']}"
+    name = f"{case['dataset']}__{case['pool']}__{case['seed']}"
     path = output / 'cases' / f'{name}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix('.tmp')
